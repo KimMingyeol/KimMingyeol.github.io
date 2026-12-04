@@ -131,6 +131,19 @@ h1, h2, h3 {
   font-weight: 700;
 }
 
+/*
+ * Text sizes
+ * Screens wider than ~392px: title 36px, subtitle 28px, body 22px.
+ * Narrower screens: the title shrinks with the screen so "Mingyeol Kim (김민결)"
+ * (about 9.7em wide) stays on one line, and the subtitle shrinks with it, staying
+ * 7/9 (28/36) of the title. The body is never larger than the subtitle: below
+ * ~315px it follows the subtitle down. The sizes change continuously with the width.
+ */
+:root {
+  /* 36px on a 392px-wide screen; 2rem is the tab's left and right padding */
+  --title-fit: calc((100vw - 2rem) / 10);
+}
+
 /**
  * Generic Styling
  */
@@ -144,7 +157,9 @@ body {
   line-height: 1.5;
   max-width: 60rem;
   margin: 0 auto;
-  font-size: 137.5%; /* 22px. Garamond faces have a small x-height, so they need a larger size than Helvetica did */
+  /* 22px (Garamond faces have a small x-height, so they need a larger size than Helvetica did),
+     but never larger than the subtitle (see "Text sizes"). Tab labels inherit this size. */
+  font-size: min(1.375rem, var(--title-fit) * 7 / 9);
   word-break: keep-all; /* Korean lines break at spaces, not inside words */
   overflow-wrap: break-word; /* but a word too long for the line (e.g. a URL) may still break */
 }
@@ -168,13 +183,11 @@ body {
 /* Title (# in Markdown) */
 h1 {
   color: #3f352c;
-  /* 36px, independent of the body size. On screens narrower than ~392px it shrinks
-     with the screen so "Mingyeol Kim (김민결)" (about 9.8em wide) stays on one line. */
-  font-size: min(2.25rem, calc((100vw - 2rem) / 10));
+  font-size: min(2.25rem, var(--title-fit)); /* 36px; smaller on narrow screens (see "Text sizes") */
 }
 
 /* Subtitle (## in Markdown) */
 h2 {
   color: #3f352c;
-  font-size: 1.75rem; /* 28px: between the title (36px) and the body (22px) */
+  font-size: min(1.75rem, var(--title-fit) * 7 / 9); /* 28px; 7/9 of the title on narrow screens */
 }
