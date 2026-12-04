@@ -43,13 +43,11 @@ RANGES = {
 LATIN_FONTS = [
     ("eb-garamond", "ebgaramond/EBGaramond[wght].ttf", 400, "EBGaramond-Regular"),
     ("eb-garamond", "ebgaramond/EBGaramond[wght].ttf", 700, "EBGaramond-Bold"),
-    ("eb-garamond", "ebgaramond/EBGaramond[wght].ttf", 800, "EBGaramond-ExtraBold"),
     ("eb-garamond", "ebgaramond/EBGaramond-Italic[wght].ttf", 400, "EBGaramond-Italic"),
 ]
 UNMODIFIED_FONTS = [
     ("nanum-myeongjo", "nanummyeongjo/NanumMyeongjo-Regular.ttf", "NanumMyeongjo-Regular"),
     ("nanum-myeongjo", "nanummyeongjo/NanumMyeongjo-Bold.ttf", "NanumMyeongjo-Bold"),
-    ("nanum-myeongjo", "nanummyeongjo/NanumMyeongjo-ExtraBold.ttf", "NanumMyeongjo-ExtraBold"),
 ]
 LICENSES = {
     "eb-garamond": "ebgaramond/OFL.txt",

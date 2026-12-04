@@ -4,8 +4,8 @@ Self-hosted, so visitors' browsers only talk to this site (no Google Fonts reque
 
 | Folder | Font | License | What is served |
 |---|---|---|---|
-| `eb-garamond/` | EB Garamond | SIL OFL 1.1 | Regular, Bold, ExtraBold, Italic, cut to Latin / Latin Extended |
-| `nanum-myeongjo/` | Nanum Myeongjo | SIL OFL 1.1, with Reserved Font Names | Regular, Bold, ExtraBold: unmodified, only compressed to WOFF2 |
+| `eb-garamond/` | EB Garamond | SIL OFL 1.1 | Regular, Bold, Italic, cut to Latin / Latin Extended |
+| `nanum-myeongjo/` | Nanum Myeongjo | SIL OFL 1.1, with Reserved Font Names | Regular, Bold: unmodified, only compressed to WOFF2 |
 
 Each folder's `OFL.txt` holds the copyright notice and the license. Keep it next to the font files when copying or moving them. These fonts stay under the OFL even if the rest of this repository is given another license.
 
