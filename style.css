@@ -71,7 +71,7 @@ body {
   line-height: 1.5;
   max-width: 60rem;
   margin: 0 auto;
-  font-size: 112%;
+  font-size: 125%; /* Garamond faces have a small x-height, so they need a larger size than Helvetica did */
 }
 
 /*
@@ -90,4 +90,5 @@ body {
 
 h1 {
   color: #3f352c;
+  font-size: 1.8em; /* ~36px: keeps "Mingyeol Kim (김민결)" on one line on 375px-wide phones */
 }
