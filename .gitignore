@@ -1,1 +1,6 @@
 .DS_Store
+
+# Jekyll build output (jekyll serve / jekyll build)
+_site/
+.jekyll-cache/
+.jekyll-metadata

@@ -1,3 +1,6 @@
+---
+# Jekyll front matter: makes Jekyll fill in the tabs below. Edit tab content in _tabs/, not here.
+---
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -21,34 +24,15 @@
 </head>
 <body>
   <div class="tabs">
-    <input type="radio" name="tabs" id="tabone" checked="checked">
-    <label for="tabone">About</label>
+{%- comment %} One tab per file in _tabs/, sorted by `order` (see README.md). {% endcomment %}
+{%- assign tabs = site.tabs | sort: "order", "last" %}
+{%- for tab in tabs %}
+    <input type="radio" name="tabs" id="tab{{ forloop.index }}"{% if forloop.first %} checked{% endif %}>
+    <label for="tab{{ forloop.index }}">{{ tab.title }}</label>
     <div class="tab">
-      <h1>Mingyeol Kim (<span lang="ko">김민결</span>)</h1>
-      <img id="landscape" src="resource/mg_landscape_cropped.webp" width="2000" height="1309" alt="Portrait of Mingyeol Kim">
-      <p>gonna be detailed soon...</p>
+{{ tab.content }}
     </div>
-
-    <input type="radio" name="tabs" id="tabtwo">
-    <label for="tabtwo">Research</label>
-    <div class="tab">
-      <h1>Posthuman Society</h1>
-      <p>gonna be detailed soon...</p>
-    </div>
-
-    <input type="radio" name="tabs" id="tabthree">
-    <label for="tabthree">Publication</label>
-    <div class="tab">
-      <!-- <h1>TBD</h1> -->
-      <p>will be updated soon...</p>
-    </div>
-
-    <input type="radio" name="tabs" id="tabfour">
-    <label for="tabfour">Contact</label>
-    <div class="tab">
-      <!-- <h1>TBD</h1> -->
-      <p>will be updated soon...</p>
-    </div>
+{% endfor %}
   </div>
 </body>
 </html>

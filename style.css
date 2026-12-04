@@ -171,22 +171,31 @@ body {
 }
 
 /*
- * Landscape profile image
- * Wide tab: shown whole, keeping its ratio.
- * Narrow tab: the height stops at min-height and the sides are cropped (object-fit: cover).
+ * Photos in tabs: as wide as the tab, whole, keeping their ratio.
+ * A photo marked {: .crop} in its Markdown keeps a minimum height on narrow
+ * screens instead, and its sides are cropped (object-fit: cover).
  */
-#landscape {
+.tab img {
   display: block;
   width: 100%;
   height: auto;
-  min-height: 450px; /* MODIFY HERE: minimum image height */
+}
+.tab img.crop {
+  min-height: 450px; /* MODIFY HERE: minimum height of .crop photos */
   object-fit: cover;
   object-position: center;
 }
 
+/* Title (# in Markdown) */
 h1 {
   color: #3f352c;
   /* 36px, independent of the body size. On screens narrower than ~392px it shrinks
      with the screen so "Mingyeol Kim (김민결)" (about 9.8em wide) stays on one line. */
   font-size: min(2.25rem, calc((100vw - 2rem) / 10));
+}
+
+/* Subtitle (## in Markdown) */
+h2 {
+  color: #3f352c;
+  font-size: 1.75rem; /* 28px: between the title (36px) and the body (22px) */
 }

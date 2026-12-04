@@ -1,0 +1,26 @@
+# Jekyll settings. GitHub Pages builds the site with these; see README.md.
+
+# One Markdown file per tab in _tabs/. index.html collects them into one page,
+# so the files are not published as pages of their own.
+collections:
+  tabs:
+    output: false
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  auto_ids: false # headings get no id attributes (two tabs may share a heading)
+  # Show punctuation exactly as typed: no curly quotes for " and ',
+  # no … for ..., no dashes for -- and ---.
+  smart_quotes: ["apos", "apos", "quot", "quot"]
+  typographic_symbols: { hellip: "...", mdash: "---", ndash: "--", laquo: "<<", raquo: ">>", laquo_space: "<< ", raquo_space: " >>" }
+
+# Repository files that are not part of the website.
+exclude:
+  - README.md
+  - fonts/README.md
+  - fonts/build_fonts.py
+  - Gemfile
+  - Gemfile.lock
+  - node_modules/
+  - vendor/
