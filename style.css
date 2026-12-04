@@ -149,10 +149,10 @@
  * so the browser falls back to it for Korean characters.
  * The @font-face rules are at the top of this file.
  */
-/* Tabs and headings use the heaviest weight both fonts offer (800). */
+/* Tabs and headings: Bold (700) in both fonts. */
 .tabs label,
 h1, h2, h3 {
-  font-weight: 800;
+  font-weight: 700;
 }
 
 /**
