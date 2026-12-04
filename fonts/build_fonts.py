@@ -5,12 +5,12 @@ Requires: pip install fonttools brotli
 Usage:    python3 fonts/build_fonts.py
 
 Sources: the google/fonts repository at a pinned commit (COMMIT below).
-All three families are under the SIL Open Font License 1.1; each folder
-keeps its OFL.txt, which must stay next to the font files.
+Both families are under the SIL Open Font License 1.1; each folder keeps
+its OFL.txt, which must stay next to the font files.
 
-- Cormorant Garamond, EB Garamond: no Reserved Font Name. They are cut to
-  single weights and to the Latin / Latin Extended ranges that Google Fonts
-  uses, and keep their names (OFL FAQ 2.6).
+- EB Garamond: no Reserved Font Name. It is cut to single weights and to
+  the Latin / Latin Extended ranges that Google Fonts uses, and keeps its
+  name (OFL FAQ 2.6).
 - Nanum Myeongjo: has Reserved Font Names ("Nanum", "NanumMyeongjo", ...).
   It is NOT subset or otherwise modified, only compressed to WOFF2, which
   lets it keep its name (OFL FAQ 2.2.1). Keep it that way: a subset would
@@ -41,17 +41,17 @@ RANGES = {
 
 # (folder, source file in google/fonts, weight, output name)
 LATIN_FONTS = [
-    ("cormorant-garamond", "cormorantgaramond/CormorantGaramond[wght].ttf", 700, "CormorantGaramond-Bold"),
     ("eb-garamond", "ebgaramond/EBGaramond[wght].ttf", 400, "EBGaramond-Regular"),
     ("eb-garamond", "ebgaramond/EBGaramond[wght].ttf", 700, "EBGaramond-Bold"),
+    ("eb-garamond", "ebgaramond/EBGaramond[wght].ttf", 800, "EBGaramond-ExtraBold"),
     ("eb-garamond", "ebgaramond/EBGaramond-Italic[wght].ttf", 400, "EBGaramond-Italic"),
 ]
 UNMODIFIED_FONTS = [
     ("nanum-myeongjo", "nanummyeongjo/NanumMyeongjo-Regular.ttf", "NanumMyeongjo-Regular"),
     ("nanum-myeongjo", "nanummyeongjo/NanumMyeongjo-Bold.ttf", "NanumMyeongjo-Bold"),
+    ("nanum-myeongjo", "nanummyeongjo/NanumMyeongjo-ExtraBold.ttf", "NanumMyeongjo-ExtraBold"),
 ]
 LICENSES = {
-    "cormorant-garamond": "cormorantgaramond/OFL.txt",
     "eb-garamond": "ebgaramond/OFL.txt",
     "nanum-myeongjo": "nanummyeongjo/OFL.txt",
 }
@@ -76,11 +76,14 @@ def out_path(folder, name):
 
 
 def build_latin(folder, source, weight, name):
-    instance = instancer.instantiateVariableFont(TTFont(io.BytesIO(fetch(source))), {"wght": weight})
+    # recalcTimestamp=False keeps the source's timestamp, so rebuilding gives byte-identical files
+    source_font = TTFont(io.BytesIO(fetch(source)), recalcTimestamp=False)
+    instance = instancer.instantiateVariableFont(source_font, {"wght": weight})
+    instance.recalcTimestamp = False
     buf = io.BytesIO()
     instance.save(buf)
     for range_name, ranges in RANGES.items():
-        font = TTFont(io.BytesIO(buf.getvalue()))
+        font = TTFont(io.BytesIO(buf.getvalue()), recalcTimestamp=False)
         options = subset.Options()
         options.name_IDs = ["*"]        # keep copyright and license fields
         options.name_languages = ["*"]

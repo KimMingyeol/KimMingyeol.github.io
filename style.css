@@ -4,22 +4,6 @@
  * The unicode-range values must match fonts/build_fonts.py.
  */
 @font-face {
-  font-family: "Cormorant Garamond";
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url("fonts/cormorant-garamond/CormorantGaramond-Bold-latin.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: "Cormorant Garamond";
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url("fonts/cormorant-garamond/CormorantGaramond-Bold-latin-ext.woff2") format("woff2");
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-@font-face {
   font-family: "EB Garamond";
   font-style: normal;
   font-weight: 400;
@@ -49,6 +33,22 @@
   font-weight: 700;
   font-display: swap;
   src: url("fonts/eb-garamond/EBGaramond-Bold-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "EB Garamond";
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("fonts/eb-garamond/EBGaramond-ExtraBold-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "EB Garamond";
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("fonts/eb-garamond/EBGaramond-ExtraBold-latin-ext.woff2") format("woff2");
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 @font-face {
@@ -85,6 +85,14 @@
   src: url("fonts/nanum-myeongjo/NanumMyeongjo-Bold.woff2") format("woff2");
   unicode-range: U+1100-11FF, U+3000-303F, U+3130-318F, U+3200-32FF, U+4E00-9FFF, U+A960-A97F, U+AC00-D7AF, U+D7B0-D7FF, U+F900-FAFF, U+FF00-FFEF;
 }
+@font-face {
+  font-family: "Nanum Myeongjo";
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("fonts/nanum-myeongjo/NanumMyeongjo-ExtraBold.woff2") format("woff2");
+  unicode-range: U+1100-11FF, U+3000-303F, U+3130-318F, U+3200-32FF, U+4E00-9FFF, U+A960-A97F, U+AC00-D7AF, U+D7B0-D7FF, U+F900-FAFF, U+FF00-FFEF;
+}
 
 /**
  * Tabs
@@ -101,7 +109,6 @@
   margin-right: 0.2rem;
   cursor: pointer;
   background: #caba96;
-  font-weight: bold;
   transition: background ease 0.2s;
 }
 .tabs .tab {
@@ -136,14 +143,15 @@
 
 /**
  * Typography
- * Latin: Cormorant Garamond (tabs, headings), EB Garamond (body text).
- * Hangul: Nanum Myeongjo everywhere. The Latin fonts have no Hangul glyphs,
+ * Latin: EB Garamond everywhere (set on body).
+ * Hangul: Nanum Myeongjo everywhere. EB Garamond has no Hangul glyphs,
  * so the browser falls back to it for Korean characters.
  * The @font-face rules are at the top of this file.
  */
+/* Tabs and headings use the heaviest weight both fonts offer (800). */
 .tabs label,
 h1, h2, h3 {
-  font-family: "Cormorant Garamond", "Nanum Myeongjo", serif;
+  font-weight: 800;
 }
 
 /**
@@ -178,5 +186,7 @@ body {
 
 h1 {
   color: #3f352c;
-  font-size: 2.25rem; /* 36px, independent of the body size: keeps "Mingyeol Kim (김민결)" on one line on 375px-wide phones */
+  /* 36px, independent of the body size. On screens narrower than ~392px it shrinks
+     with the screen so "Mingyeol Kim (김민결)" (about 9.8em wide) stays on one line. */
+  font-size: min(2.25rem, calc((100vw - 2rem) / 10));
 }
