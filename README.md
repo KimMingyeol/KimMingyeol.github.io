@@ -34,6 +34,7 @@ Body text. Separate paragraphs with a blank line.
 - The four types can come in any order, as often as needed. A tab can start with body text or a photo instead of a title.
 - Photos fill the tab's width and are never cropped. To crop the sides on narrow screens and keep a minimum height instead (like the About photo), add `{: .crop}` right after the photo: `![description](resource/file.webp){: .crop}`.
 - Optional, for photos: adding the pixel size, as in `{: width="2000" height="1309"}`, keeps the text below from jumping while the photo loads.
+- Punctuation is typeset automatically: `"` and `'` become curly quotes (“ ” ‘ ’), `...` becomes …, `--` becomes – and `---` becomes —. To keep a character as typed, put a backslash before it: `\"`, `\'`, `\...`, `\-\-`.
 - To add a tab, add a `.md` file to `_tabs/` (any name; it is not shown on the site); to remove one, delete its file.
 
 ## Previewing locally

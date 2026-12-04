@@ -115,6 +115,7 @@
   order: 99; /* Put the tabs last */
   flex-grow: 1;
   width: 100%;
+  box-sizing: border-box; /* the padding counts in the 100%, so a long word or URL cannot push the tab wider than the screen */
   display: none;
   padding: 1rem;
   background: #fff;
@@ -168,6 +169,8 @@ body {
   max-width: 60rem;
   margin: 0 auto;
   font-size: 137.5%; /* 22px. Garamond faces have a small x-height, so they need a larger size than Helvetica did */
+  word-break: keep-all; /* Korean lines break at spaces, not inside words */
+  overflow-wrap: break-word; /* but a word too long for the line (e.g. a URL) may still break */
 }
 
 /*

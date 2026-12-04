@@ -10,10 +10,8 @@ markdown: kramdown
 kramdown:
   input: GFM
   auto_ids: false # headings get no id attributes (two tabs may share a heading)
-  # Show punctuation exactly as typed: no curly quotes for " and ',
-  # no … for ..., no dashes for -- and ---.
-  smart_quotes: ["apos", "apos", "quot", "quot"]
-  typographic_symbols: { hellip: "...", mdash: "---", ndash: "--", laquo: "<<", raquo: ">>", laquo_space: "<< ", raquo_space: " >>" }
+  # Punctuation is converted by kramdown's defaults: " and ' become curly quotes,
+  # ... becomes …, -- and --- become – and — (see README.md).
 
 # Repository files that are not part of the website.
 exclude:
