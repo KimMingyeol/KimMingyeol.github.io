@@ -3,6 +3,6 @@ title: Research
 order: 2
 ---
 
-# Posthuman Society
+<!-- # TBD -->
 
-gonna be detailed soon...
+TBD
