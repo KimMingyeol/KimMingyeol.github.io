@@ -42,7 +42,7 @@ RANGES = {
 # (folder, source file in google/fonts, weight, output name)
 LATIN_FONTS = [
     ("eb-garamond", "ebgaramond/EBGaramond[wght].ttf", 400, "EBGaramond-Regular"),
-    ("eb-garamond", "ebgaramond/EBGaramond[wght].ttf", 600, "EBGaramond-SemiBold"),
+    ("eb-garamond", "ebgaramond/EBGaramond[wght].ttf", 650, "EBGaramond-650"),  # between SemiBold and Bold
     ("eb-garamond", "ebgaramond/EBGaramond[wght].ttf", 700, "EBGaramond-Bold"),
     ("eb-garamond", "ebgaramond/EBGaramond-Italic[wght].ttf", 400, "EBGaramond-Italic"),
     ("eb-garamond", "ebgaramond/EBGaramond-Italic[wght].ttf", 700, "EBGaramond-BoldItalic"),
