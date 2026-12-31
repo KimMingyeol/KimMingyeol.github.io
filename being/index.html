@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f6f4ef" />
+    <link rel="icon" href="data:," />
+    <title>존재 · Being</title>
+    <script>
+      // Restore the canvas surround before the first paint.
+      try {
+        if (localStorage.getItem('being.theme') === 'dark') document.documentElement.classList.add('dark')
+      } catch { /* Storage is optional. */ }
+    </script>
+    <style>
+      :root { --background: #f6f4ef; color: #716757; color-scheme: light; }
+      :root.dark { --background: #12110f; color: #c6bcaa; color-scheme: dark; }
+      body { margin: 0; background: var(--background); }
+      canvas { display: block; width: 100vw; height: 100dvh; touch-action: none;
+        outline-offset: -4px; cursor: grab; -webkit-tap-highlight-color: transparent; }
+      canvas:active { cursor: grabbing; }
+      canvas:focus-visible, button:focus-visible { outline: 2px solid currentColor; }
+      #theme {
+        --inset: clamp(10px, 2.5vmin, 28px);
+        position: fixed; z-index: 1;
+        top: calc(env(safe-area-inset-top, 0px) + var(--inset));
+        right: calc(env(safe-area-inset-right, 0px) + var(--inset));
+        display: grid; place-items: center; width: 44px; height: 44px;
+        border: 0; padding: 0; border-radius: 50%; background: transparent; color: inherit;
+        cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+      }
+      @media (hover: hover) {
+        #theme:hover { background: color-mix(in srgb, currentColor 9%, transparent); }
+      }
+      #theme:active { background: color-mix(in srgb, currentColor 14%, transparent); }
+      .dark .moon, :root:not(.dark) .sun { display: none; }
+      p { position: absolute; top: 46%; width: 100%; text-align: center; }
+    </style>
+    <script type="module" crossorigin src="/being/assets/index-D64kZuXA.js"></script>
+  </head>
+  <body>
+    <button id="theme" type="button" aria-label="다크 모드" aria-pressed="false">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"
+        fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path class="moon" d="M20.5 14A8.8 8.8 0 0 1 10 3.5 8.8 8.8 0 1 0 20.5 14Z" />
+        <g class="sun">
+          <circle cx="12" cy="12" r="4.5" />
+          <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5" />
+        </g>
+      </svg>
+    </button>
+    <canvas tabindex="0" role="application"
+      aria-label="가장 아름다운 존재. 누르거나 드래그하면 형태가 열리고, 놓으면 다시 모입니다. 키보드에서는 스페이스바로 누를 수 있습니다."></canvas>
+    <p hidden>이 작품을 감상하려면 WebGL 2를 지원하는 브라우저가 필요합니다.</p>
+  </body>
+</html>
